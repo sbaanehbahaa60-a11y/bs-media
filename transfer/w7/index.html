@@ -591,6 +591,8 @@ h1,h2,.hero h1{font-family:var(--f-d);font-weight:700}
   .vg-hint{display:block}
   .rk{gap:10px;grid-template-columns:1fr 1fr}.rk li{padding:14px}.rk span{font-size:13.5px}.rk li:last-child{grid-column:1/-1}
 }
+.hero-cta{display:none}
+@media (max-width:900px){.hero-cta{display:grid;gap:8px;justify-items:stretch;text-align:center;margin:4px 0 6px}.hero-cta .cta{width:100%}.hero-cta small{font-size:12.5px;color:var(--mute)}}
 </style>
 </head>
 <body>
@@ -609,6 +611,7 @@ h1,h2,.hero h1{font-family:var(--f-d);font-weight:700}
     <h1>اربح من فيسبوك من جمهور أجنبي</h1>
     <p class="ribbon">بدون ما تظهر · بدون إنجليزي · بدون مونتاج</p>
     <p class="promise">بساعة وحدة، رح أوريك كيف تبني صفحة بتستهدف أمريكا وأوروبا، وتعمل فيديوهاتها بالذكاء الاصطناعي بدقيقة، قدامك خطوة بخطوة.</p>
+    <div class="hero-cta"><button class="cta" type="button" data-open>احجز مقعدي <span class="free">مجاناً</span></button><small>السبت 4 العصر · ساعة وحدة · الرابط والهدية عالواتساب فوراً</small></div>
     <div class="host-chip"><img src="assets/bahaa-sm.jpg" alt="بهاء سباعنة" width="44" height="44"><div><b>مع بهاء سباعنة</b><small>آخر دفعة من فيسبوك: <bdi>$2,028.28</bdi> على PayPal</small></div></div>
     <div class="event" aria-label="موعد البث">
       <div class="ev-top"><span class="onair"><i aria-hidden="true"></i>مباشر</span><b data-when-short>السبت 12 ديسمبر · 4:00 العصر (الأردن ومكة)</b></div>
@@ -628,12 +631,12 @@ h1,h2,.hero h1{font-family:var(--f-d);font-weight:700}
           <div class="fld"><label for="nm">الاسم</label><input class="in" id="nm" autocomplete="given-name" placeholder="اسمك الأول"></div>
           <div class="fld"><label for="ph">رقم الواتساب <span class="mute" style="font-weight:400">(عليه بيوصلك الرابط والهدية)</span></label>
             <div class="ph-row"><input class="in num" id="ph" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="790123456"><label class="ccw"><span class="ccl" id="ccl" aria-hidden="true">+962</span><select class="in num" id="cc" aria-label="الدولة ورمزها"></select></label></div></div>
-          <div class="fld"><label for="em1">الإيميل <span class="mute" style="font-weight:400">(بتوصلك عليه نسخة من الهدية)</span></label><input class="in" id="em1" type="email" inputmode="email" autocomplete="email" placeholder="name@gmail.com" dir="ltr" style="text-align:left"></div>
+          <div class="fld"><label for="em1">الإيميل <span class="mute" style="font-weight:400">(اختياري · بتوصلك عليه نسخة من الهدية)</span></label><input class="in" id="em1" type="email" inputmode="email" autocomplete="email" placeholder="name@gmail.com" dir="ltr" style="text-align:left"></div>
           <input id="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
           <p class="giftline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 21V7M12 7H7.5a2.5 2.5 0 1 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 1 0 0-5C13 2 12 7 12 7z"/></svg><span><b>هديتك:</b> دليل أسرار الربح + 5 فيديوهات مجانية على الماكينة، عالواتساب فوراً.</span></p>
           <p class="err" id="e1" role="alert" hidden></p>
           <button class="cta" type="submit" id="b1">احجز مقعدي الآن <span class="free">مجاناً</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-          <div class="cta-sub" style="justify-content:center"><span>مجاني 100%</span><span>رقمك بأمان معنا</span></div>
+          <div class="cta-sub" style="justify-content:center;flex-wrap:wrap"><span>مجاني 100%</span><span>الرابط والهدية عالواتساب فوراً</span><span>رقمك بأمان</span></div>
         </div>
       </form>
       <div id="s1done" class="s1done" hidden>
@@ -906,6 +909,9 @@ h1,h2,.hero h1{font-family:var(--f-d);font-weight:700}
 
   const toLatin = s => s.replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d));
   const err = (el, m) => { el.textContent = m; el.hidden = !m; };
+  const errAt = (id, m) => { const e = $('#e1'), fl = $('#' + id).closest('.fld'); if (fl) fl.after(e); err(e, m); try { $('#' + id).focus({ preventScroll: true }); } catch {} };
+  // national mobile length per country (same idea as the server check): catches a missing digit before submit
+  const MLEN = { JO:9, PS:9, SA:9, AE:9, EG:10, KW:8, QA:8, BH:8, OM:8, IQ:10, SY:9, YE:9, MA:9, DZ:9, TN:8, LY:9, SD:9 };
   const uid = () => crypto.randomUUID ? crypto.randomUUID() : Date.now() + Math.random().toString(16).slice(2);
 
   $('#s1').addEventListener('submit', e => {
@@ -919,11 +925,16 @@ h1,h2,.hero h1{font-family:var(--f-d);font-weight:700}
     n = n.replace(/^0+/, '');
     $('#nm').setAttribute('aria-invalid', name.length < 2); $('#ph').setAttribute('aria-invalid', n.length < 6 || n.length > 14);
     T.ev('submit');
-    if (name.length < 2) { T.issue('field_error', 'name: ' + name.length + ' chars'); return err($('#e1'), 'اكتب اسمك (حرفين على الأقل).'); }
-    if (n.length < 6 || n.length > 14) { T.issue('field_error', `phone: ${cc.value} ${n.length} digits`); return err($('#e1'), 'اكتب رقم الواتساب صح، بدون رمز الدولة.'); }
+    if (name.length < 2) { T.issue('field_error', 'name: ' + name.length + ' chars'); return errAt('nm', 'اكتب اسمك (حرفين على الأقل).'); }
+    if (!n) { T.issue('field_error', `phone: ${cc.value} empty`); return errAt('ph', 'اكتب رقم الواتساب، مثلاً 0791234567.'); }
+    const ml = MLEN[cc.value];
+    if (ml && n.length < ml) { T.issue('field_error', `phone: ${cc.value} ${n.length} digits`); return errAt('ph', n.length === ml - 1 ? 'رقمك ناقص رقم، تأكد منه.' : `رقمك ناقص ${ml - n.length} أرقام، تأكد منه.`); }
+    if (ml && n.length > ml) { T.issue('field_error', `phone: ${cc.value} ${n.length} digits`); return errAt('ph', 'رقمك فيه أرقام زيادة. اكتبه بدون رمز الدولة.'); }
+    if (n.length < 6 || n.length > 14) { T.issue('field_error', `phone: ${cc.value} ${n.length} digits`); return errAt('ph', 'اكتب رقم الواتساب صح، بدون رمز الدولة.'); }
     const email = fixEmail($('#em1').value.replace(/[\u200B-\u200F\u202A-\u202E\u2066-\u2069\uFEFF]/g, '').trim().toLowerCase()); $('#em1').value = email;
     $('#em1').setAttribute('aria-invalid', !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email));
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { T.issue('field_error', 'email: ' + (email ? 'invalid' : 'empty')); return err($('#e1'), 'اكتب إيميلك صح، مثلاً name@gmail.com (عليه بتوصلك الهدية).'); }
+    $('#em1').setAttribute('aria-invalid', !!email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email));
+    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { T.issue('field_error', 'email: invalid'); return errAt('em1', 'الإيميل مش مكتوب صح، مثلاً name@gmail.com. أو اتركه فاضي.'); }
     err($('#e1'), '');
     const lead = { id: uid(), name, phone: `+${code}${n}`, email, country: cc.value, step: 1, waitlist: ended, event_start: EVENT_START, created_at: new Date().toISOString(), hp: $('#hp').value, ...attrib() };
     store.set('bs_lead', lead);
