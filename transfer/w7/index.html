@@ -593,6 +593,23 @@ h1,h2,.hero h1{font-family:var(--f-d);font-weight:700}
 }
 .hero-cta{display:none}
 @media (max-width:900px){.hero-cta{display:grid;gap:8px;justify-items:stretch;text-align:center;margin:4px 0 6px}.hero-cta .cta{width:100%}.hero-cta small{font-size:12.5px;color:var(--mute)}}
+
+/* w10: strongest result + how profit works */
+.best{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:stretch;max-width:980px;margin-inline:auto}
+.best-t{display:grid;align-content:center;gap:10px;padding:28px;border-radius:var(--r);background:linear-gradient(135deg,#0C2A52,#06142A);color:#fff}
+.best-k{font-family:var(--f-d);font-weight:700;font-size:16px;color:#C9D3E2}
+.best-t b{font-family:var(--f-d);font-weight:700;font-size:clamp(44px,6vw,64px);line-height:1.05;color:var(--gold)}
+.best-t p{margin:0;font-size:15.5px;color:#D6DEEA;line-height:1.7}
+.best .pay img:nth-child(2){max-height:230px}
+.flow{list-style:none;margin:0 auto;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;max-width:980px;counter-reset:f}
+.flow li{position:relative;display:grid;gap:8px;justify-items:center;text-align:center;padding:18px 14px;border-radius:var(--r);background:var(--l-card);border:1px solid var(--l-line);font-size:15px;color:var(--l-ink);line-height:1.55}
+.flow li b{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--gold);color:var(--gold-ink);font-family:var(--f-d)}
+.flow li:not(:last-child)::after{content:"←";position:absolute;left:-12px;top:50%;transform:translate(-50%,-50%);color:var(--l-gold);font-weight:700;font-size:18px}
+.vg figcaption{order:-1;gap:0}
+.vn{font-family:var(--f-d);font-weight:700;font-size:28px;line-height:1.2;color:var(--l-gold)}
+.vl{font-size:14px;color:var(--l-ink)!important;min-height:2.9em}
+.vs{font-size:12.5px;color:var(--l-mute);text-align:center}
+@media (max-width:900px){.best{grid-template-columns:minmax(0,1fr)}.flow{grid-template-columns:1fr 1fr}.flow li::after{display:none}}
 </style>
 </head>
 <body>
@@ -611,7 +628,6 @@ h1,h2,.hero h1{font-family:var(--f-d);font-weight:700}
     <h1>اربح من فيسبوك من جمهور أجنبي</h1>
     <p class="ribbon">بدون ما تظهر · بدون إنجليزي · بدون مونتاج</p>
     <p class="promise">بساعة وحدة، رح أوريك كيف تبني صفحة بتستهدف أمريكا وأوروبا، وتعمل فيديوهاتها بالذكاء الاصطناعي بدقيقة، قدامك خطوة بخطوة.</p>
-    <div class="hero-cta"><button class="cta" type="button" data-open>احجز مقعدي <span class="free">مجاناً</span></button><small>السبت 4 العصر · ساعة وحدة · الرابط والهدية عالواتساب فوراً</small></div>
     <div class="host-chip"><img src="assets/bahaa-sm.jpg" alt="بهاء سباعنة" width="44" height="44"><div><b>مع بهاء سباعنة</b><small>آخر دفعة من فيسبوك: <bdi>$2,028.28</bdi> على PayPal</small></div></div>
     <div class="event" aria-label="موعد البث">
       <div class="ev-top"><span class="onair"><i aria-hidden="true"></i>مباشر</span><b data-when-short>السبت 12 ديسمبر · 4:00 العصر (الأردن ومكة)</b></div>
@@ -631,7 +647,6 @@ h1,h2,.hero h1{font-family:var(--f-d);font-weight:700}
           <div class="fld"><label for="nm">الاسم</label><input class="in" id="nm" autocomplete="given-name" placeholder="اسمك الأول"></div>
           <div class="fld"><label for="ph">رقم الواتساب <span class="mute" style="font-weight:400">(عليه بيوصلك الرابط والهدية)</span></label>
             <div class="ph-row"><input class="in num" id="ph" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="790123456"><label class="ccw"><span class="ccl" id="ccl" aria-hidden="true">+962</span><select class="in num" id="cc" aria-label="الدولة ورمزها"></select></label></div></div>
-          <div class="fld"><label for="em1">الإيميل <span class="mute" style="font-weight:400">(اختياري · بتوصلك عليه نسخة من الهدية)</span></label><input class="in" id="em1" type="email" inputmode="email" autocomplete="email" placeholder="name@gmail.com" dir="ltr" style="text-align:left"></div>
           <input id="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
           <p class="giftline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 21V7M12 7H7.5a2.5 2.5 0 1 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 1 0 0-5C13 2 12 7 12 7z"/></svg><span><b>هديتك:</b> دليل أسرار الربح + 5 فيديوهات مجانية على الماكينة، عالواتساب فوراً.</span></p>
           <p class="err" id="e1" role="alert" hidden></p>
@@ -648,7 +663,7 @@ h1,h2,.hero h1{font-family:var(--f-d);font-weight:700}
           <li><span><b>احضر من أول دقيقة</b><br><span class="small">البث ساعة وحدة، والأسئلة بالآخر.</span></span></li>
         </ol>
         <a class="cta" id="go" href="#">ادخل قروب البث الآن</a>
-        <p class="mute small" id="s1msg">عم نحوّلك للقروب تلقائياً…</p>
+        <p class="mute small" id="s1msg">عم نحوّلك هلأ للقروب…</p>
         <p class="small" id="fb" hidden>صار خلل بالإرسال. <a id="fbl" href="#" target="_blank" rel="noopener">ثبّت حجزك من الواتساب</a></p>
       </div>
     </div>
@@ -663,27 +678,34 @@ h1,h2,.hero h1{font-family:var(--f-d);font-weight:700}
 
 <!-- 2. RESULTS -->
 <section class="sec light" id="proof"><div class="w">
-  <div class="sh c"><span class="lbl">نتائج حقيقية · من حساباتي</span><h2>هاي أرقامي الحقيقية من فيسبوك</h2><p>كل رقم هون من لوحة فيسبوك أو من PayPal مباشرة، وتحت بتشوفه بعينك بتسجيل شاشة بصوتي.</p></div>
-  <div class="res">
-    <ul class="rk">
-      <li class="top"><b class="num" dir="ltr">$2,028.28</b><span>دفعة وحدة وصلتني من فيسبوك على PayPal</span><small>22 أكتوبر 2026</small></li>
-      <li><b class="num">4.1 مليون</b><span>مشاهدة بشهر لصفحة وحدة</span><small>The Money Breakdown</small></li>
-      <li><b class="num" dir="ltr">$2,877</b><span>أعلى تحويل شهري من فيسبوك للبنك</span><small>سجل التحويلات بالفيديو</small></li>
-      <li><b class="num" dir="ltr">$42.64</b><span>من ريل واحد</span><small>291 ألف مشاهدة</small></li>
-    </ul>
+  <div class="sh c"><span class="lbl">نتائج حقيقية · من حساباتي</span><h2>هاي أقوى نتيجة عندي من فيسبوك</h2></div>
+  <div class="best">
+    <div class="best-t">
+      <span class="best-k">دفعة وحدة من فيسبوك</span>
+      <b class="num" dir="ltr">$2,028.28</b>
+      <p>وصلتني على PayPal بتاريخ 22 أكتوبر 2026، من أرباح نفس نوع المحتوى الأجنبي اللي رح تتعلمه بالبث.</p>
+    </div>
     <figure class="card pay zf"><img src="assets/real-paypal-notif.jpg" alt="إشعار PayPal: You received $2,028.28 USD from Facebook" loading="lazy" width="720" height="164"><img src="assets/real-paypal-email.jpg" alt="إيميل PayPal: Facebook has sent you $2,028.28 USD بتاريخ 22 أكتوبر 2026" loading="lazy" width="720" height="1080"><figcaption><b>إشعار وإيميل PayPal: <span class="num" dir="ltr">$2,028.28</span> من Facebook</b><span>22 أكتوبر 2026 · اكبس على الصورة لتكبّرها</span></figcaption></figure>
   </div>
 
-  <div class="blk-h" style="text-align:center"><h3>شوف الأرقام بعينك</h3><p>تسجيلات شاشة بصوتي، بفتح فيها لوحات الصفحات من جوّا وبشرح كل رقم.</p></div>
+  <div class="blk-h" style="text-align:center"><h3>طيب كيف بيصير هالربح؟</h3><p>4 خطوات، ورح أشرحها كلها بالبث قدامك.</p></div>
+  <ol class="flow">
+    <li><b>1</b><span>صفحتك بتنشر ريلز أجنبية بدون ما تظهر</span></li>
+    <li><b>2</b><span>الريلز بتجيب مشاهدات من أمريكا وأوروبا</span></li>
+    <li><b>3</b><span>المشاهدات المؤهلة بتنحسبلك أرباح</span></li>
+    <li><b>4</b><span>فيسبوك بيحوّل الأرباح لحسابك كل شهر</span></li>
+  </ol>
+
+  <div class="blk-h" style="text-align:center"><h3>ونتائج تانية، شوفها بعينك</h3><p>تسجيلات شاشة بصوتي، بفتح فيها لوحات الصفحات من جوّا وبشرح كل رقم.</p></div>
   <div class="vg">
-    <figure class="pf"><button class="rv" type="button" data-v="assets/w1.mp4" aria-label="شغّل الفيديو بالصوت: جولة بلوحة صفحة The Money Breakdown: 493.67 دولار و4.1 مليون مشاهدة بآخر 28 يوم"><img src="assets/w1.jpg" alt="جولة بلوحة صفحة The Money Breakdown: 493.67 دولار و4.1 مليون مشاهدة بآخر 28 يوم" loading="lazy" width="400" height="876"><span class="snd" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>بالصوت</span><span class="dur">2:00</span><span class="pl" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg></span></button><figcaption><b class="hook" style="white-space:normal">4.1 مليون مشاهدة بشهر</b><span><b class="num" dir="ltr">$493.67</b> · The Money Breakdown</span></figcaption></figure>
-    <figure class="pf"><button class="rv" type="button" data-v="assets/w5.mp4" aria-label="شغّل الفيديو بالصوت: تسجيل شاشة: سجل التحويلات الشهرية من فيسبوك للبنك"><img src="assets/w5.jpg" alt="تسجيل شاشة: سجل التحويلات الشهرية من فيسبوك للبنك" loading="lazy" width="400" height="866"><span class="snd" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>بالصوت</span><span class="dur">0:42</span><span class="pl" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg></span></button><figcaption><b class="hook" style="white-space:normal">تحويلات للبنك كل شهر</b><span>دفعات شهرية: <b class="num" dir="ltr">$2,877 · $2,343 · $1,460</b></span></figcaption></figure>
-    <figure class="pf"><button class="rv" type="button" data-v="assets/w7.mp4" aria-label="شغّل الفيديو بالصوت: تسجيل شاشة: ريل واحد 291 ألف مشاهدة و42.64 دولار"><img src="assets/w7.jpg" alt="تسجيل شاشة: ريل واحد 291 ألف مشاهدة و42.64 دولار" loading="lazy" width="400" height="876"><span class="snd" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>بالصوت</span><span class="dur">2:47</span><span class="pl" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg></span></button><figcaption><b class="hook" style="white-space:normal">ريل واحد جاب <span dir="ltr">$42.64</span></b><span>291 ألف مشاهدة · من لوحة الصفحة</span></figcaption></figure>
+    <figure class="pf"><figcaption><b class="vn num" dir="ltr">$2,877</b><span class="vl">تحويل شهري واحد من فيسبوك للبنك</span></figcaption><button class="rv" type="button" data-v="assets/w5.mp4" aria-label="شغّل الفيديو بالصوت: تسجيل شاشة: سجل التحويلات الشهرية من فيسبوك للبنك"><img src="assets/w5.jpg" alt="تسجيل شاشة: سجل التحويلات الشهرية من فيسبوك للبنك" loading="lazy" width="400" height="866"><span class="snd" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>بالصوت</span><span class="dur">0:42</span><span class="pl" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg></span></button><span class="vs">سجل التحويلات الشهرية · فيديو بصوتي</span></figure>
+    <figure class="pf"><figcaption><b class="vn num">4.1 مليون</b><span class="vl">مشاهدة بشهر لصفحة وحدة، جابت <bdi>$493.67</bdi></span></figcaption><button class="rv" type="button" data-v="assets/w1.mp4" aria-label="شغّل الفيديو بالصوت: جولة بلوحة صفحة The Money Breakdown: 493.67 دولار و4.1 مليون مشاهدة بآخر 28 يوم"><img src="assets/w1.jpg" alt="جولة بلوحة صفحة The Money Breakdown: 493.67 دولار و4.1 مليون مشاهدة بآخر 28 يوم" loading="lazy" width="400" height="876"><span class="snd" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>بالصوت</span><span class="dur">2:00</span><span class="pl" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg></span></button><span class="vs">لوحة صفحة The Money Breakdown · فيديو بصوتي</span></figure>
+    <figure class="pf"><figcaption><b class="vn num" dir="ltr">$42.64</b><span class="vl">من ريل واحد بـ 291 ألف مشاهدة</span></figcaption><button class="rv" type="button" data-v="assets/w7.mp4" aria-label="شغّل الفيديو بالصوت: تسجيل شاشة: ريل واحد 291 ألف مشاهدة و42.64 دولار"><img src="assets/w7.jpg" alt="تسجيل شاشة: ريل واحد 291 ألف مشاهدة و42.64 دولار" loading="lazy" width="400" height="876"><span class="snd" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>بالصوت</span><span class="dur">2:47</span><span class="pl" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg></span></button><span class="vs">لوحة الريل من جوّا · فيديو بصوتي</span></figure>
   </div>
   <p class="vg-hint">اسحب لتشوف الباقي ←</p>
 
   <p class="disc">لقطات حقيقية. الأرباح بتختلف حسب الصفحة والمحتوى والالتزام، وتفعيل الربح والمبالغ بتقررها Meta حسب شروطها. ما في ضمان لدخل محدد.</p>
-  <div class="mid-cta center"><button class="cta" type="button" data-open>بدي أتعلم الطريقة <span class="free">مجاناً</span></button></div>
+  <div class="mid-cta center"><button class="cta" type="button" data-open>احجز مقعدك وتعلّم الطريقة <span class="free">مجاناً</span></button></div>
 </div></section>
 
 <!-- 5. AGENDA -->
@@ -931,10 +953,7 @@ h1,h2,.hero h1{font-family:var(--f-d);font-weight:700}
     if (ml && n.length < ml) { T.issue('field_error', `phone: ${cc.value} ${n.length} digits`); return errAt('ph', n.length === ml - 1 ? 'رقمك ناقص رقم، تأكد منه.' : `رقمك ناقص ${ml - n.length} أرقام، تأكد منه.`); }
     if (ml && n.length > ml) { T.issue('field_error', `phone: ${cc.value} ${n.length} digits`); return errAt('ph', 'رقمك فيه أرقام زيادة. اكتبه بدون رمز الدولة.'); }
     if (n.length < 6 || n.length > 14) { T.issue('field_error', `phone: ${cc.value} ${n.length} digits`); return errAt('ph', 'اكتب رقم الواتساب صح، بدون رمز الدولة.'); }
-    const email = fixEmail($('#em1').value.replace(/[\u200B-\u200F\u202A-\u202E\u2066-\u2069\uFEFF]/g, '').trim().toLowerCase()); $('#em1').value = email;
-    $('#em1').setAttribute('aria-invalid', !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email));
-    $('#em1').setAttribute('aria-invalid', !!email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email));
-    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { T.issue('field_error', 'email: invalid'); return errAt('em1', 'الإيميل مش مكتوب صح، مثلاً name@gmail.com. أو اتركه فاضي.'); }
+    const email = ''; // no email field (bahaa 5 Dec): name + WhatsApp only
     err($('#e1'), '');
     const lead = { id: uid(), name, phone: `+${code}${n}`, email, country: cc.value, step: 1, waitlist: ended, event_start: EVENT_START, created_at: new Date().toISOString(), hp: $('#hp').value, ...attrib() };
     store.set('bs_lead', lead);
@@ -942,7 +961,7 @@ h1,h2,.hero h1{font-family:var(--f-d);font-weight:700}
     // Save first, then go to the group. The Lead pixel fires only after the server saved it (same id as CAPI: counted once).
     // If the network is slow we still move on after 5s: the keepalive request keeps going, a beacon backs it up, and the browser queue retries.
     const p = { event:'lead_step1', ...lead };
-    const go = () => { view(); T.ev('wa_redirect'); T.flush(); if (WHATSAPP_COMMUNITY_URL && WHATSAPP_COMMUNITY_URL !== '#') setTimeout(() => location.assign(WHATSAPP_COMMUNITY_URL), 1600); else $('#s1msg').textContent = 'رابط القروب بيوصلك عالواتساب.'; };
+    const go = () => { view(); T.ev('wa_redirect'); T.flush(); if (WHATSAPP_COMMUNITY_URL && WHATSAPP_COMMUNITY_URL !== '#') setTimeout(() => location.assign(WHATSAPP_COMMUNITY_URL), 700); else $('#s1msg').textContent = 'رابط القروب بيوصلك عالواتساب.'; };
     Promise.race([send(p), new Promise(r => setTimeout(() => r('slow'), 5000))]).then(res => {
       if (res === true) pixelLead(lead.id);
       else { try { navigator.sendBeacon('/lead', new Blob([JSON.stringify({ ...p, vid: CFG.vid })], { type: 'text/plain' })); } catch {} T.issue('lead_slow', String(res)); }
