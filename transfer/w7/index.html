@@ -616,14 +616,55 @@ h1,h2,.hero h1{font-family:var(--f-d);font-weight:700}
 .vg .rv .dur{top:12px;bottom:auto;right:auto;left:10px}
 @media (max-width:900px){.shots{grid-template-columns:1fr 1fr;gap:10px}.sh4{padding:8px}.st{top:13px;right:13px}}
 
-.ba2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.ba2>div{display:grid;gap:4px;padding:14px 16px;border-radius:14px;border:1px solid var(--l-line);background:var(--l-card)}
-.ba2 b{font-family:var(--f-d);font-size:16px}
-.ba2 span{font-size:14px;color:var(--l-mute);line-height:1.55}
-.ba2-a b{color:#9A4B3B}.ba2-a{opacity:.85}
-.ba2-b{border-color:rgb(154 100 0/.45)!important;box-shadow:0 8px 24px rgb(154 100 0/.12)}.ba2-b b{color:var(--l-gold)}
-@media (max-width:900px){.act{grid-template-columns:minmax(0,1fr);gap:24px}.act .act-img{order:2}.act-t .cta{width:100%}}
-@media (max-width:420px){.ba2{grid-template-columns:1fr}}
+/* w13: activated page block */
+.actv{background:linear-gradient(180deg,#EFEBE2,#F7F5EF);border-top:1px solid var(--l-line)}
+.cmp{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:16px;align-items:stretch;max-width:1000px;margin:0 auto}
+.cmp-c{display:grid;gap:16px;align-content:start;padding:24px;border-radius:var(--r);border:1px solid var(--l-line);background:var(--l-card)}
+.cmp-a{background:#F6F3EE}
+.cmp-b{background:linear-gradient(135deg,#0C2A52,#06142A);border:0;color:#fff;box-shadow:0 20px 50px -20px rgb(6 20 42/.6)}
+.cmp-h{display:flex;align-items:center;gap:12px}
+.cmp-h b{display:block;font-family:var(--f-d);font-size:20px}
+.cmp-h small{font-size:13px;color:var(--l-mute)}
+.cmp-b .cmp-h small{color:#C9D3E2}
+.cmp-i{width:44px;height:44px;flex:none;border-radius:12px;display:grid;place-items:center;background:#EADFD8;color:#9A4B3B}
+.cmp-b .cmp-i{background:var(--gold);color:var(--gold-ink)}
+.cmp-i svg{width:22px;height:22px}
+.tl2{list-style:none;margin:0;padding:0;display:grid;gap:0;position:relative}
+.tl2 li{position:relative;display:grid;grid-template-columns:26px minmax(0,1fr);gap:12px;align-items:center;padding:9px 0;font-size:15px;line-height:1.5}
+.tl2 li:not(:last-child)::after{content:"";position:absolute;right:12px;top:34px;bottom:-8px;width:2px;background:currentColor;opacity:.15}
+.tl2 i{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-style:normal}
+.tl2 i svg{width:14px;height:14px}
+.cmp-a .tl2 li{color:#5A5F6B}.cmp-a .tl2 i{background:#F1DAD4;color:#B0483A}
+.cmp-b .tl2 li{color:#EEF2F8}.cmp-b .tl2 i{background:rgb(70 211 154/.18);color:#46D39A}
+.cmp-f{margin:0;padding-top:12px;border-top:1px dashed currentColor;font-size:14px;font-weight:600}
+.cmp-a .cmp-f{color:#9A4B3B;border-color:#E2D6CF}
+.cmp-b .cmp-f{color:var(--gold);border-color:rgb(255 255 255/.18)}
+.cmp-vs{align-self:center;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--l-card);border:1px solid var(--l-line);font-family:var(--f-d);font-weight:700;font-size:14px;color:var(--l-mute);box-shadow:0 6px 18px rgb(21 24 33/.08)}
+.actp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;max-width:1000px;margin:40px auto 0;align-items:stretch}
+.actp .act-img{cursor:zoom-in;align-content:start}
+.actp .act-img figcaption{gap:2px}
+.actp .act-img figcaption b{font-family:var(--f-d);font-size:16px;color:var(--l-ink)}
+.actp .act-img figcaption bdi{color:var(--l-gold)}
+.actp .act-img img{border:1px solid var(--l-line)}
+.actp .act-img img{height:auto;aspect-ratio:4/3.2;object-fit:cover;object-position:50% 0;background:#fff}
+.actp .act-tall img{object-position:50% 8%}
+.ben3{list-style:none;margin:36px auto 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;max-width:1000px}
+.ben3 li{display:grid;gap:6px;padding:20px;border-radius:var(--r);background:var(--l-card);border:1px solid var(--l-line)}
+.ben3 li>span{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:rgb(244 183 64/.18);color:var(--l-gold)}
+.ben3 li>span svg{width:21px;height:21px}
+.ben3 b{font-family:var(--f-d);font-size:17px;color:var(--l-ink)}
+.ben3 small{font-size:14px;color:var(--l-mute);line-height:1.6}
+@media (max-width:900px){
+  .cmp{grid-template-columns:minmax(0,1fr);gap:10px}
+  .cmp-vs{justify-self:center;margin:-4px 0}
+  .actp{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:28px}
+  .actp .act-img{padding:8px}.actp .act-img figcaption b{font-size:14px}.actp .act-img figcaption span{font-size:12px}
+  .actp .act-img img{aspect-ratio:3/4;height:auto;object-fit:cover;object-position:50% 0}
+  .actp .act-tall img{object-position:50% 8%}
+  .ben3{grid-template-columns:minmax(0,1fr);gap:10px;margin-top:24px}
+  .ben3 li{grid-template-columns:40px minmax(0,1fr);column-gap:12px;padding:14px 16px}.ben3 li>span{grid-row:span 2}
+  .cmp-c{padding:18px}
+}
 </style>
 </head>
 <body>
@@ -718,19 +759,46 @@ h1,h2,.hero h1{font-family:var(--f-d);font-weight:700}
 </div></section>
 
 <!-- 2b. ACTIVATED PAGE -->
-<section class="sec light" style="border-top:1px solid var(--l-line);background:#EFEBE2"><div class="w act">
-  <figure class="card zf act-img"><img src="assets/real-activate.jpg" alt="جاهز للإعداد: النجوم وتحقيق الأرباح من المحتوى، والاثنين عليهم زر تنشيط" loading="lazy" width="720" height="643"><figcaption>لقطة حقيقية: «تحقيق الأرباح من المحتوى» و«النجوم» جاهزين للتنشيط</figcaption></figure>
-  <div class="act-t">
-    <span class="lbl">الصفحة المفعّلة</span>
-    <h2>ليش تستنى شهور؟ اشتغل على صفحة مفعّلة من أول فيديو</h2>
-    <p class="lead">بالبث رح أشرحلك كيف تشتغل على صفحة ميزة الربح فيها شغّالة، فبتكون مؤهلة للأرباح من أول فيديو، بدل ما تقضي شهور تنشر وتستنى التفعيل.</p>
-    <div class="ba2">
-      <div class="ba2-a"><b>الطريق العادي</b><span>بتنشر شهور وبتستنى لتوصل لشروط التفعيل</span></div>
-      <div class="ba2-b"><b>صفحة مفعّلة</b><span>مؤهلة للأرباح من أول فيديو بتنزله</span></div>
+<section class="sec light actv" id="activated"><div class="w">
+  <div class="sh c"><span class="lbl">الصفحة المفعّلة</span><h2>ليش تستنى شهور؟ <span class="hl">صفحة مفعّلة</span> بتخلّي أول فيديو مؤهل للأرباح</h2><p>بالبث رح أشرحلك الفرق، وكيف تشتغل على صفحة ميزة الربح فيها شغّالة من البداية.</p></div>
+
+  <div class="cmp">
+    <div class="cmp-c cmp-a">
+      <div class="cmp-h"><span class="cmp-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div><b>الطريق العادي</b><small>اللي أغلب الناس بيعلقوا فيه</small></div></div>
+      <ol class="tl2">
+        <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17"/></svg></i><span>بتفتح صفحة جديدة من الصفر</span></li>
+        <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17"/></svg></i><span>بتنشر شهور لتجمع متابعين ومشاهدات</span></li>
+        <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17"/></svg></i><span>بتستنى المراجعة وشروط التفعيل</span></li>
+        <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17"/></svg></i><span>وكل هالفيديوهات ما بتحسبلك ولا دولار</span></li>
+      </ol>
+      <p class="cmp-f">النتيجة: شهور شغل قبل أول ربح، وأحياناً ما بتتفعّل أصلاً.</p>
     </div>
-    <p class="small" style="color:var(--l-mute)">التفعيل والأرباح بتقررها Meta حسب شروطها، والنتائج بتختلف من صفحة لصفحة.</p>
-    <div><button class="cta" type="button" data-open>احجز مقعدك وتعلّم الطريقة <span class="free">مجاناً</span></button></div>
+    <div class="cmp-vs" aria-hidden="true">ضد</div>
+    <div class="cmp-c cmp-b">
+      <div class="cmp-h"><span class="cmp-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span><div><b>مع صفحة مفعّلة</b><small>اللي رح أشرحلك عنها بالبث</small></div></div>
+      <ol class="tl2">
+        <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></i><span>ميزة «تحقيق الأرباح من المحتوى» شغّالة</span></li>
+        <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></i><span>بتنزّل أول فيديو من الماكينة</span></li>
+        <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></i><span>الفيديو مؤهل للأرباح من أول يوم</span></li>
+        <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></i><span>وبتتابع أرباحه بلوحة فيسبوك نفسها</span></li>
+      </ol>
+      <p class="cmp-f">النتيجة: بتبلّش من المحتوى مباشرة، بدون شهور انتظار.</p>
+    </div>
   </div>
+
+  <div class="actp">
+    <figure class="card zf act-img"><img src="assets/real-activate.jpg" alt="جاهز للإعداد: النجوم وتحقيق الأرباح من المحتوى، والاثنين عليهم زر تنشيط" loading="lazy" width="720" height="643"><figcaption><b>هيك بتبيّن الصفحة المفعّلة</b><span>«تحقيق الأرباح من المحتوى» و«النجوم» جاهزين</span></figcaption></figure>
+    <figure class="card zf act-img act-tall"><img src="assets/challenge/mv/mv1-s3.jpg" alt="الأرباح والربح لكل 1000 مشاهدة لـفيديو فاتورة الطوارئ" loading="lazy" width="720" height="1560"><figcaption><b>فيديو واحد من الماكينة: <bdi>$65.18</bdi></b><span>لوحة أرباح الفيديو من جوّا</span></figcaption></figure>
+  </div>
+
+  <ul class="ben3">
+    <li><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><b>ما بتضيّع شهور</b><small>بدل ما تستنى التفعيل، بتبلّش بالمحتوى من أول يوم.</small></li>
+    <li><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="m10 9 5 3-5 3z"/></svg></span><b>كل فيديو بيحسب</b><small>أي فيديو بتنزله بيكون مؤهل للأرباح حسب شروط فيسبوك.</small></li>
+    <li><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15 9.5c-.5-1-1.6-1.5-3-1.5-1.7 0-3 .8-3 2s1.3 1.7 3 2 3 .8 3 2-1.3 2-3 2c-1.4 0-2.5-.5-3-1.5M12 6v2m0 8v2"/></svg></span><b>بتركّز على شي واحد</b><small>المحتوى الصح للجمهور الأجنبي، والماكينة بتساعدك فيه.</small></li>
+  </ul>
+
+  <p class="disc" style="margin-inline:auto">التفعيل والأرباح بتقررها Meta حسب شروطها، والنتائج بتختلف من صفحة لصفحة. ما في ضمان لدخل محدد.</p>
+  <div class="mid-cta center"><button class="cta" type="button" data-open>احجز مقعدك وافهم الطريقة <span class="free">مجاناً</span></button></div>
 </div></section>
 
 <!-- 5. AGENDA -->
