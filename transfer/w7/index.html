@@ -938,16 +938,16 @@ h1,h2,.hero h1{font-family:var(--f-d);font-weight:700}
 
   $('#s1').addEventListener('submit', e => {
     e.preventDefault();
-    const name = $('#nm').value.trim();
+    const nm0 = $('#nm').value.replace(/\s+/g, ' ').trim(), name = [...nm0].length >= 2 ? nm0 : 'ضيف';
     let raw = toLatin($('#ph').value.replace(/[\u200B-\u200F\u202A-\u202E\u2066-\u2069\uFEFF]/g, '')).replace(/[\s\-().]/g, '');
     if (raw.startsWith('00')) raw = '+' + raw.slice(2);
     let n = raw.replace(/\D/g, ''), code = codeOf(cc.value);
     if (raw.startsWith('+')) { const iso = dialMatch(n); if (iso) { if (iso !== cc.value) { cc.value = iso; syncCC(); } code = codeOf(iso); n = n.slice(code.length); } }
     else if (n.startsWith(code) && n.length - code.length >= 7) n = n.slice(code.length);
     n = n.replace(/^0+/, '');
-    $('#nm').setAttribute('aria-invalid', name.length < 2); $('#ph').setAttribute('aria-invalid', n.length < 6 || n.length > 14);
+    $('#nm').setAttribute('aria-invalid', false); $('#ph').setAttribute('aria-invalid', n.length < 6 || n.length > 14);
     T.ev('submit');
-    if (name.length < 2) { T.issue('field_error', 'name: ' + name.length + ' chars'); return errAt('nm', 'اكتب اسمك (حرفين على الأقل).'); }
+    if ([...nm0].length < 2) T.issue('field_error', 'name: ' + nm0.length + ' chars (saved as guest)');
     if (!n) { T.issue('field_error', `phone: ${cc.value} empty`); return errAt('ph', 'اكتب رقم الواتساب، مثلاً 0791234567.'); }
     const ml = MLEN[cc.value];
     if (ml && n.length < ml) { T.issue('field_error', `phone: ${cc.value} ${n.length} digits`); return errAt('ph', n.length === ml - 1 ? 'رقمك ناقص رقم، تأكد منه.' : `رقمك ناقص ${ml - n.length} أرقام، تأكد منه.`); }
