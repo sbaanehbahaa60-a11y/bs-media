@@ -594,22 +594,27 @@ h1,h2,.hero h1{font-family:var(--f-d);font-weight:700}
 .hero-cta{display:none}
 @media (max-width:900px){.hero-cta{display:grid;gap:8px;justify-items:stretch;text-align:center;margin:4px 0 6px}.hero-cta .cta{width:100%}.hero-cta small{font-size:12.5px;color:var(--mute)}}
 
-/* w10: strongest result + how profit works */
-.best{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:stretch;max-width:980px;margin-inline:auto}
-.best-t{display:grid;align-content:center;gap:10px;padding:28px;border-radius:var(--r);background:linear-gradient(135deg,#0C2A52,#06142A);color:#fff}
-.best-k{font-family:var(--f-d);font-weight:700;font-size:16px;color:#C9D3E2}
-.best-t b{font-family:var(--f-d);font-weight:700;font-size:clamp(44px,6vw,64px);line-height:1.05;color:var(--gold)}
-.best-t p{margin:0;font-size:15.5px;color:#D6DEEA;line-height:1.7}
-.best .pay img:nth-child(2){max-height:230px}
-.flow{list-style:none;margin:0 auto;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;max-width:980px;counter-reset:f}
-.flow li{position:relative;display:grid;gap:8px;justify-items:center;text-align:center;padding:18px 14px;border-radius:var(--r);background:var(--l-card);border:1px solid var(--l-line);font-size:15px;color:var(--l-ink);line-height:1.55}
-.flow li b{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--gold);color:var(--gold-ink);font-family:var(--f-d)}
-.flow li:not(:last-child)::after{content:"←";position:absolute;left:-12px;top:50%;transform:translate(-50%,-50%);color:var(--l-gold);font-weight:700;font-size:18px}
-.vg figcaption{order:-1;gap:0}
-.vn{font-family:var(--f-d);font-weight:700;font-size:28px;line-height:1.2;color:var(--l-gold)}
-.vl{font-size:14px;color:var(--l-ink)!important;min-height:2.9em}
-.vs{font-size:12.5px;color:var(--l-mute);text-align:center}
-@media (max-width:900px){.best{grid-template-columns:minmax(0,1fr)}.flow{grid-template-columns:1fr 1fr}.flow li::after{display:none}}
+/* w11: real-screenshot results */
+.best2{max-width:620px;margin-inline:auto}
+.best2 .pay{padding:14px;gap:10px}
+.best2 .pay img:nth-child(2){max-height:440px;object-position:50% 38%}
+.shots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.sh4{position:relative;margin:0;display:grid;gap:8px;align-content:start;padding:10px;border-radius:var(--r);background:var(--l-card);border:1px solid var(--l-line);box-shadow:0 8px 30px rgb(21 24 33/.06);cursor:zoom-in}
+.sh4 img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:12px;border:1px solid var(--l-line);background:#fff}
+.sh4 figcaption{display:grid;gap:2px;text-align:center}
+.sh4 figcaption b{font-family:var(--f-d);font-size:16px;color:var(--l-ink)}
+.sh4 figcaption bdi{color:var(--l-gold)}
+.sh4 figcaption span{font-size:12.5px;color:var(--l-mute)}
+.st{position:absolute;top:16px;right:16px;z-index:1;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--gold);color:var(--gold-ink);font-family:var(--f-d);font-weight:700;font-size:15px;box-shadow:0 4px 12px rgb(0 0 0/.25)}
+.vh{margin:0;text-align:center;font-family:var(--f-d);font-size:16px;font-weight:700;color:var(--l-ink)}
+.vg .rv .ov{position:absolute;inset:auto 0 0 0;display:grid;gap:2px;justify-items:center;padding:60px 10px 44px;background:linear-gradient(180deg,transparent,rgb(4 8 18/.92) 45%);color:#fff;text-align:center;pointer-events:none}
+.vg .rv .ov b{font-family:var(--f-d);font-size:30px;line-height:1.1;color:var(--gold)}
+.vg .rv .ov i{font-style:normal;font-size:13px;color:#E5EAF2}
+.vg .rv .pl{inset:50% auto auto 50%;transform:translate(-50%,-50%);width:68px;height:68px;box-shadow:0 0 0 8px rgb(244 183 64/.25),0 10px 30px rgb(0 0 0/.45)}
+.vg .rv:hover .pl{transform:translate(-50%,-50%) scale(1.08)}
+.vg .rv .pl svg{width:26px;height:26px}
+.vg .rv .dur{top:12px;bottom:auto;right:auto;left:10px}
+@media (max-width:900px){.shots{grid-template-columns:1fr 1fr;gap:10px}.sh4{padding:8px}.st{top:13px;right:13px}}
 </style>
 </head>
 <body>
@@ -651,7 +656,7 @@ h1,h2,.hero h1{font-family:var(--f-d);font-weight:700}
           <p class="giftline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 21V7M12 7H7.5a2.5 2.5 0 1 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 1 0 0-5C13 2 12 7 12 7z"/></svg><span><b>هديتك:</b> دليل أسرار الربح + 5 فيديوهات مجانية على الماكينة، عالواتساب فوراً.</span></p>
           <p class="err" id="e1" role="alert" hidden></p>
           <button class="cta" type="submit" id="b1">احجز مقعدي الآن <span class="free">مجاناً</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-          <div class="cta-sub" style="justify-content:center;flex-wrap:wrap"><span>مجاني 100%</span><span>الرابط والهدية عالواتساب فوراً</span><span>رقمك بأمان</span></div>
+          <div class="cta-sub" style="justify-content:center;flex-wrap:wrap"><span>مجاني من أي دولة</span><span>بدون بطاقة</span><span>أقل من دقيقة</span><span>رقمك محمي</span></div>
         </div>
       </form>
       <div id="s1done" class="s1done" hidden>
@@ -678,29 +683,24 @@ h1,h2,.hero h1{font-family:var(--f-d);font-weight:700}
 
 <!-- 2. RESULTS -->
 <section class="sec light" id="proof"><div class="w">
-  <div class="sh c"><span class="lbl">نتائج حقيقية · من حساباتي</span><h2>هاي أقوى نتيجة عندي من فيسبوك</h2></div>
-  <div class="best">
-    <div class="best-t">
-      <span class="best-k">دفعة وحدة من فيسبوك</span>
-      <b class="num" dir="ltr">$2,028.28</b>
-      <p>وصلتني على PayPal بتاريخ 22 أكتوبر 2026، من أرباح نفس نوع المحتوى الأجنبي اللي رح تتعلمه بالبث.</p>
-    </div>
-    <figure class="card pay zf"><img src="assets/real-paypal-notif.jpg" alt="إشعار PayPal: You received $2,028.28 USD from Facebook" loading="lazy" width="720" height="164"><img src="assets/real-paypal-email.jpg" alt="إيميل PayPal: Facebook has sent you $2,028.28 USD بتاريخ 22 أكتوبر 2026" loading="lazy" width="720" height="1080"><figcaption><b>إشعار وإيميل PayPal: <span class="num" dir="ltr">$2,028.28</span> من Facebook</b><span>22 أكتوبر 2026 · اكبس على الصورة لتكبّرها</span></figcaption></figure>
+  <div class="sh c"><span class="lbl">نتائج حقيقية · لقطات من حساباتي</span><h2>فيسبوك بعتلي <span class="hl num" dir="ltr">$2,028.28</span> بدفعة وحدة</h2><p>هاي لقطات الشاشة الأصلية، بدون تعديل. اكبس على أي صورة لتكبّرها.</p></div>
+  <div class="best2">
+    <figure class="card pay zf"><img src="assets/real-paypal-notif.jpg" alt="إشعار PayPal: You received $2,028.28 USD from Facebook" loading="lazy" width="720" height="164"><img src="assets/real-paypal-email.jpg" alt="إيميل PayPal: Facebook has sent you $2,028.28 USD بتاريخ 22 أكتوبر 2026" loading="lazy" width="720" height="1080"></figure>
   </div>
 
-  <div class="blk-h" style="text-align:center"><h3>طيب كيف بيصير هالربح؟</h3><p>4 خطوات، ورح أشرحها كلها بالبث قدامك.</p></div>
-  <ol class="flow">
-    <li><b>1</b><span>صفحتك بتنشر ريلز أجنبية بدون ما تظهر</span></li>
-    <li><b>2</b><span>الريلز بتجيب مشاهدات من أمريكا وأوروبا</span></li>
-    <li><b>3</b><span>المشاهدات المؤهلة بتنحسبلك أرباح</span></li>
-    <li><b>4</b><span>فيسبوك بيحوّل الأرباح لحسابك كل شهر</span></li>
-  </ol>
+  <div class="blk-h" style="text-align:center"><h3>ومن وين إجت؟ هيك بيمشي الربح</h3><p>من الريل للبنك، بلقطات حقيقية.</p></div>
+  <div class="shots">
+    <figure class="sh4 zf"><span class="st">1</span><img src="assets/real-top-1.jpg" alt="الأعلى ربحاً بآخر 28 يوم: شبكة ريلز وتحت كل واحد أرباحه بالدولار" loading="lazy" width="720" height="1561" style="object-position:50% 22%"><figcaption><b>كل ريل بيجيب أرباحه</b><span>الأعلى ربحاً بآخر 28 يوم</span></figcaption></figure>
+    <figure class="sh4 zf"><span class="st">2</span><img src="assets/real-post-1.jpg" alt="تفاصيل منشور: 291,021 مشاهدة و42.61 دولار" loading="lazy" width="720" height="1561" style="object-position:50% 78%"><figcaption><b>ريل واحد: <bdi>$42.61</bdi></b><span>291 ألف مشاهدة</span></figcaption></figure>
+    <figure class="sh4 zf"><span class="st">3</span><img src="assets/real-reels-28d.jpg" alt="لوحة أرباح الريلز: 492.86 دولار بآخر 28 يوم من 1.5 مليون مشاهدة مؤهلة" loading="lazy" width="720" height="1561" style="object-position:50% 8%"><figcaption><b>فيسبوك دفع <bdi>$492.86</bdi></b><span>لوحة الريلز · آخر 28 يوم</span></figcaption></figure>
+    <figure class="sh4 zf"><span class="st">4</span><img src="assets/w5.jpg" alt="سجل التحويلات الشهرية من فيسبوك للبنك" loading="lazy" width="400" height="866" style="object-position:50% 18%"><figcaption><b>وبتنزل عالبنك كل شهر</b><span>سجل التحويلات من فيسبوك</span></figcaption></figure>
+  </div>
 
-  <div class="blk-h" style="text-align:center"><h3>ونتائج تانية، شوفها بعينك</h3><p>تسجيلات شاشة بصوتي، بفتح فيها لوحات الصفحات من جوّا وبشرح كل رقم.</p></div>
+  <div class="blk-h" style="text-align:center"><h3>شوف بعينك: بفتح اللوحات قدامك</h3><p>3 تسجيلات شاشة بصوتي. اكبس وشغّلها.</p></div>
   <div class="vg">
-    <figure class="pf"><figcaption><b class="vn num" dir="ltr">$2,877</b><span class="vl">تحويل شهري واحد من فيسبوك للبنك</span></figcaption><button class="rv" type="button" data-v="assets/w5.mp4" aria-label="شغّل الفيديو بالصوت: تسجيل شاشة: سجل التحويلات الشهرية من فيسبوك للبنك"><img src="assets/w5.jpg" alt="تسجيل شاشة: سجل التحويلات الشهرية من فيسبوك للبنك" loading="lazy" width="400" height="866"><span class="snd" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>بالصوت</span><span class="dur">0:42</span><span class="pl" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg></span></button><span class="vs">سجل التحويلات الشهرية · فيديو بصوتي</span></figure>
-    <figure class="pf"><figcaption><b class="vn num">4.1 مليون</b><span class="vl">مشاهدة بشهر لصفحة وحدة، جابت <bdi>$493.67</bdi></span></figcaption><button class="rv" type="button" data-v="assets/w1.mp4" aria-label="شغّل الفيديو بالصوت: جولة بلوحة صفحة The Money Breakdown: 493.67 دولار و4.1 مليون مشاهدة بآخر 28 يوم"><img src="assets/w1.jpg" alt="جولة بلوحة صفحة The Money Breakdown: 493.67 دولار و4.1 مليون مشاهدة بآخر 28 يوم" loading="lazy" width="400" height="876"><span class="snd" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>بالصوت</span><span class="dur">2:00</span><span class="pl" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg></span></button><span class="vs">لوحة صفحة The Money Breakdown · فيديو بصوتي</span></figure>
-    <figure class="pf"><figcaption><b class="vn num" dir="ltr">$42.64</b><span class="vl">من ريل واحد بـ 291 ألف مشاهدة</span></figcaption><button class="rv" type="button" data-v="assets/w7.mp4" aria-label="شغّل الفيديو بالصوت: تسجيل شاشة: ريل واحد 291 ألف مشاهدة و42.64 دولار"><img src="assets/w7.jpg" alt="تسجيل شاشة: ريل واحد 291 ألف مشاهدة و42.64 دولار" loading="lazy" width="400" height="876"><span class="snd" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>بالصوت</span><span class="dur">2:47</span><span class="pl" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg></span></button><span class="vs">لوحة الريل من جوّا · فيديو بصوتي</span></figure>
+    <figure class="pf"><h4 class="vh">بفتحلك لوحة صفحتي من جوّا</h4><button class="rv" type="button" data-v="assets/w1.mp4" aria-label="شغّل الفيديو بالصوت: جولة بلوحة صفحة The Money Breakdown: 493.67 دولار و4.1 مليون مشاهدة بآخر 28 يوم"><img src="assets/w1.jpg" alt="جولة بلوحة صفحة The Money Breakdown: 493.67 دولار و4.1 مليون مشاهدة بآخر 28 يوم" loading="lazy" width="400" height="876"><span class="snd" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>بالصوت</span><span class="dur">2:00</span><span class="ov"><b dir="ltr">$493.67</b><i>بشهر من صفحة وحدة · 4.1 مليون مشاهدة</i></span><span class="pl" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg></span></button></figure>
+    <figure class="pf"><h4 class="vh">صفحة تانية، نفس الطريقة</h4><button class="rv" type="button" data-v="assets/w3.mp4" aria-label="شغّل الفيديو بالصوت: تسجيل شاشة: الأرباح التقريبية 476.95 دولار بآخر 28 يوم"><img src="assets/w3.jpg" alt="تسجيل شاشة: الأرباح التقريبية 476.95 دولار بآخر 28 يوم" loading="lazy" width="400" height="866"><span class="snd" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>بالصوت</span><span class="dur">0:52</span><span class="ov"><b dir="ltr">$476.95</b><i>أرباح آخر 28 يوم</i></span><span class="pl" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg></span></button></figure>
+    <figure class="pf"><h4 class="vh">وهاي صفحة تالتة</h4><button class="rv" type="button" data-v="assets/w4.mp4" aria-label="شغّل الفيديو بالصوت: تسجيل شاشة: الأرباح التقريبية 395.84 دولار بآخر 28 يوم"><img src="assets/w4.jpg" alt="تسجيل شاشة: الأرباح التقريبية 395.84 دولار بآخر 28 يوم" loading="lazy" width="400" height="866"><span class="snd" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>بالصوت</span><span class="dur">1:01</span><span class="ov"><b dir="ltr">$395.84</b><i>أرباح آخر 28 يوم</i></span><span class="pl" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg></span></button></figure>
   </div>
   <p class="vg-hint">اسحب لتشوف الباقي ←</p>
 
@@ -1062,7 +1062,7 @@ h1,h2,.hero h1{font-family:var(--f-d);font-weight:700}
 <script>
 /* tap any proof screenshot to see it full size */
 (() => {
-  const sel = '.pay img,.shot-in img,.track.posts img,.tops img,.act-img img,.msgrow img';
+  const sel = '.pay img,.sh4 img,.shot-in img,.track.posts img,.tops img,.act-img img,.msgrow img';
   document.querySelectorAll(sel).forEach(i => i.setAttribute('data-zoom', ''));
   document.addEventListener('click', e => {
     const img = e.target.closest('[data-zoom]'); if (!img) return;
