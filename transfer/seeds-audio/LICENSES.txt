@@ -1,0 +1,38 @@
+Seeds video - audio pack (all files free to share)
+====================================================
+Library files come from the stickman-video-director skill's bundled audio library
+(github.com/kaomei/stickman-video-director, assets/b-audio-library), re-encoded to mp3.
+"Synthesized" files were generated from scratch with ffmpeg on this laptop (no source
+recording); they are dedicated to the public domain (CC0 1.0).
+
+MUSIC (attribution REQUIRED in the video description / credits)
+- music-dark-piano-heartbreaking.mp3  (96 s, sad piano)
+  "Heartbreaking" Kevin MacLeod (incompetech.com)
+  Licensed under Creative Commons: By Attribution 4.0 License
+  http://creativecommons.org/licenses/by/4.0/
+  Source: https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100208
+- music-warm-hopeful-morning.mp3  (153 s, warm/hopeful)
+  "Morning" Kevin MacLeod (incompetech.com)
+  Licensed under Creative Commons: By Attribution 4.0 License
+  http://creativecommons.org/licenses/by/4.0/
+  Source: https://incompetech.com/music/royalty-free/index.html?isrc=USUAN2300003
+
+SOUND EFFECTS
+- sfx-whoosh-short.mp3      Swishes Sound Pack - artisticdude - CC0 1.0 - https://opengameart.org/content/swishes-sound-pack
+- sfx-whoosh-long.mp3       Synthesized (filtered noise sweep) - CC0 1.0
+- sfx-boom-deep-1.mp3       Synthesized (48 Hz sine + brown noise) - CC0 1.0
+- sfx-impact-heavy-2.mp3    Impact Sounds (impactPunch_heavy_000) - Kenney - CC0 1.0 - https://kenney.nl/assets/impact-sounds
+- sfx-lock-click.mp3        202 More Sound Effects (Key_Lock_Door_02) - OwlishMedia - CC0 1.0 - https://opengameart.org/content/202-more-sound-effects
+- sfx-wood-chest-creak.mp3  RPG Audio (creak2) - Kenney - CC0 1.0 - https://kenney.nl/assets/rpg-audio
+- sfx-wood-chest-slam.mp3   RPG Audio (doorClose_1) - Kenney - CC0 1.0 - https://kenney.nl/assets/rpg-audio
+- sfx-heartbeat.mp3         Synthesized (low sine thumps, ~75 bpm) - CC0 1.0
+- sfx-crowd-laugh.mp3       "Do you remember laughter?" (ogalaughter_2, first 8 s) - Supergeek - CC0 1.0 - https://opengameart.org/content/do-you-remember-laughter
+- sfx-night-ambience-rain.mp3  Nature Sounds Pack (AmbientNatureNightRainy) - Antoine Goumain (Antoinemax) - CC BY 4.0 (attribution REQUIRED) - https://opengameart.org/content/nature-sounds-pack
+- sfx-night-crickets.mp3    Synthesized (cricket chirps) - CC0 1.0
+- sfx-pop.mp3               40 CC0 water/splash/slime SFX (bubble_01) - rubberduck - CC0 1.0 - https://opengameart.org/content/40-cc0-water-splash-slime-sfx
+- sfx-riser.mp3             Synthesized (sine sweep + noise) - CC0 1.0
+- sfx-magic-chime.mp3       Synthesized (4-note bell arpeggio) - CC0 1.0
+
+Credit line to paste in the video description if the music / rain ambience is used:
+Music: "Heartbreaking" / "Morning" by Kevin MacLeod (incompetech.com), CC BY 4.0.
+Night ambience: Antoine Goumain, CC BY 4.0.
