@@ -10,7 +10,6 @@ one(/BF_CLOSE = (['"])2026-11-30T23:59:00\+03:00\1/, (m, q) => `BF_CLOSE = ${q}2
 const cf = one(/(src = )(\w+\(String\(b\.src \|\| (['"])\3\), 30\))/, (m, a, b) => `${a}(bfSeller(req) || ${b})`, 'charge src');
 T[cf] += `\n// $175 post-live offer (Dec 2026): a visitor who came through a seller link (/s/roaa|diaa|batool) is credited to that seller.\nfunction bfSeller(req) { const m = (req.headers.get('cookie') || '').match(/(?:^|;\\s*)bs_seller=([a-z]+)/); return m && ['roaa', 'diaa', 'batool'].includes(m[1]) ? 'seller_' + m[1] : ''; }\n`;
 one(/(\w+)\(String\(b\.src \|\| (['"])\2\), 40\)/, (m) => `(bfSeller(req) || ${m})`, 'lead src');
-one(/(if \(await whopSale\(env, ctx, ev\.type, p, product, \w+\) === (['"])second\2\)\s*return new Response\((['"])ok\3\);?)/, (m) => `${m}\n  { const md = p.metadata || {}; if (md.kind === 'bf' && md.src && p.id) await setSaleSrc(env, 'w_' + String(p.id).slice(-24), md.src).catch(() => {}); }`, 'webhook src');
 // 3 buyer/staff texts of the offer
 let n = 0;
 for (const f of files) T[f] = T[f].split('\n').map(l => { if (!l.includes('الجمعة البيضاء') || !l.includes('عرض الجمعة البيضاء')) return l; n++; return l.replaceAll('تذكرة VIP للايف', 'الدورة المباشرة').replaceAll('عرض الجمعة البيضاء', 'عرض ما بعد البث'); }).join('\n');
