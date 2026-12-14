@@ -131,6 +131,7 @@ html,body{margin:0;background:#F6F2EA!important;overflow-x:clip!important}
 #ad .cd .u{display:flex;gap:8px;direction:rtl}#ad .cd .u div{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:12px;min-width:66px;text-align:center;padding:8px 6px}
 #ad .cd .u b{display:block;font-family:'Manrope';font-size:26px;font-weight:800;color:#F08A55;line-height:1.1}#ad .cd .u span{font-size:12px;color:#B9B4A8}
 #ad .side .scd{margin:0 8px 14px;padding:10px 12px;border-radius:12px;background:rgba(217,98,47,.12);color:#F3C9B3;font-size:12.5px}#ad .side .scd b{display:block;color:#fff;font-family:'Manrope';font-size:16px}#ad .side .scd b span{font-family:'Tajawal'}
+#ad .sech{font-size:18px;font-weight:900;margin:26px 0 10px;display:flex;align-items:center;gap:10px}
 #ad .settle{border:2px solid var(--or);background:#FFF8F3}
 #ad .ppl{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 #ad .pc{display:flex;align-items:center;gap:14px}#ad .pc small{color:var(--mut);font-size:13px}#ad .pc b{font-family:'Manrope';font-size:30px;font-weight:800;display:block;line-height:1.15}
@@ -471,7 +472,7 @@ var MF={tab:'paid'};
 function toUSD(e){return e.currency==='USD'?+e.amount:+e.amount*JOD_USD}
 function toJOD(e){return e.currency==='USD'?+e.amount/JOD_USD:+e.amount}
 function dn(n){return fmt(Math.round(n*100)/100)+' دينار'}
-VIEWS.money=function(){
+VIEWS.money=function(){if(MF.tab==='plan')MF.tab='paid';
   var paid=D.exp.filter(function(e){return !e.planned}),plan=D.exp.filter(function(e){return e.planned});
   var by=function(p){return paid.filter(function(e){return e.paid_by===p}).reduce(function(s,e){return s+toJOD(e)},0)};
   var tb=by('bahaa'),tf=by('fared'),tp=plan.reduce(function(s,e){return s+toJOD(e)},0);
@@ -483,12 +484,19 @@ VIEWS.money=function(){
    '<div class="card pc">'+pav('fared',1)+'<div><small>فريد دفع</small><b class="n">'+dn(tf)+'</b><small>'+nf+' بنود · '+f1(pct(tf,tb+tf))+'% من اللي انصرف</small></div></div>'+
   '</div>'+
   (function(){var half=(tb+tf)/2,d=tb-half,who=d>=0?['fared','bahaa']:['bahaa','fared'],amt=Math.abs(d);
-   return '<div class="card settle" style="margin-top:14px"><div class="row" style="justify-content:space-between;gap:16px"><div><small style="color:var(--mut)">التسوية (المصاريف نص بنص)</small><div style="font-size:22px;font-weight:900;margin-top:4px">'+(amt<0.01?'متعادلين ✓':NAME[who[0]]+' بيدفع لـ'+NAME[who[1]]+' <span class="n" style="color:var(--or)">'+dn(amt)+'</span>')+'</div><small style="color:var(--mut)">حصة كل واحد '+dn(half)+' · بهاء دافع '+dn(tb)+' · فريد دافع '+dn(tf)+'</small></div><span class="avs">'+pav(who[0],1)+pav(who[1],1)+'</span></div></div>'})()+
-  '<div class="grid g2" style="margin-top:14px">'+
-   '<div class="card kpi acc"><small>مجموع اللي انصرف لهلأ</small><b>'+dn(tb+tf)+'</b><span>بهاء + فريد</span></div>'+
-   '<div class="card kpi"><small>مصاريف جاية (لسا ما انْدفعت)</small><b>'+dn(tp)+'</b><span>'+plan.map(function(e){return esc(e.item.split('(')[0].split(':')[0].trim())}).join(' · ')+'</span></div>'+
+   return '<div class="card settle" style="margin-top:14px"><div class="row" style="justify-content:space-between;gap:16px"><div><small style="color:var(--mut)">فريد قديش لازم يدفع لبهاء (المصاريف نص بنص)</small><div style="font-size:22px;font-weight:900;margin-top:4px">'+(amt<0.01?'متعادلين ✓':NAME[who[0]]+' بيدفع لـ'+NAME[who[1]]+' <span class="n" style="color:var(--or)">'+dn(amt)+'</span>')+'</div><small style="color:var(--mut)">حصة كل واحد '+dn(half)+' · بهاء دافع '+dn(tb)+' · فريد دافع '+dn(tf)+'</small></div><span class="avs">'+pav(who[0],1)+pav(who[1],1)+'</span></div></div>'})()+
+  '<div class="sech">المصاريف الجاية: كل واحد قديش عليه</div>'+
+  '<div class="ppl">'+
+   '<div class="card pc">'+pav('bahaa',1)+'<div><small>بهاء عليه للمصاريف الجاية</small><b class="n">'+dn(tp/2)+'</b><small>نص المصاريف الجاية</small></div></div>'+
+   '<div class="card pc">'+pav('fared',1)+'<div><small>فريد عليه للمصاريف الجاية</small><b class="n">'+dn(tp/2)+'</b><small>نص المصاريف الجاية</small></div></div>'+
   '</div>'+
-  '<div class="card" style="margin-top:14px"><div class="tabs">'+[['paid','كل اللي انصرف'],['bahaa','مصاريف بهاء'],['fared','مصاريف فريد'],['plan','المصاريف الجاية']].map(function(t){return '<button data-mt="'+t[0]+'" class="'+(MF.tab===t[0]?'on':'')+'">'+t[1]+'</button>'}).join('')+'</div>'+
+  '<div class="sech">مصاريف مستقبلية متوقعة <span class="tag or">'+dn(tp)+'</span></div>'+
+  '<div class="card"><div class="tw"><table><tr><th>البند</th><th>متى</th><th>المبلغ</th><th>على بهاء</th><th>على فريد</th><th></th></tr>'+
+   (plan.slice().sort(function(a,b){return (a.due||a.date)<(b.due||b.date)?-1:1}).map(function(e){var a=toJOD(e);return '<tr><td><b>'+esc(e.item)+'</b>'+(e.notes?'<div style="font-size:12.5px;color:var(--mut)">'+esc(e.notes)+'</div>':'')+'</td><td style="white-space:nowrap;color:var(--mut);font-size:13px">'+arDate(e.due||e.date)+'</td><td class="n" style="font-weight:800;white-space:nowrap">'+dn(a)+'</td><td class="n" style="white-space:nowrap">'+dn(a/2)+'</td><td class="n" style="white-space:nowrap">'+dn(a/2)+'</td><td><button class="btn sm gh" data-ee="'+e.id+'">تعديل</button></td></tr>'}).join('')||'<tr><td colspan="6" class="empty">ما في مصاريف جاية</td></tr>')+
+   '<tr style="background:#FBF9F5"><td><b>المجموع</b></td><td></td><td class="n" style="font-weight:900">'+dn(tp)+'</td><td class="n" style="font-weight:800">'+dn(tp/2)+'</td><td class="n" style="font-weight:800">'+dn(tp/2)+'</td><td></td></tr>'+
+  '</table></div></div>'+
+  '<div class="sech">كل اللي انصرف لهلأ <span class="tag">'+dn(tb+tf)+'</span></div>'+
+  '<div class="card"><div class="tabs">'+[['paid','الكل'],['bahaa','مصاريف بهاء'],['fared','مصاريف فريد']].map(function(t){return '<button data-mt="'+t[0]+'" class="'+(MF.tab===t[0]?'on':'')+'">'+t[1]+'</button>'}).join('')+'</div>'+
    '<div class="tw money"><table><tr><th>البند</th><th>المبلغ</th><th class="hm">القسم</th><th>'+(MF.tab==='plan'?'متى':'التاريخ')+'</th><th>'+(MF.tab==='plan'?'الحالة':'مين دفع')+'</th><th></th></tr>'+
    (list.slice().reverse().map(function(e){return '<tr><td><b>'+esc(e.item)+'</b>'+(e.notes?'<div style="font-size:12.5px;color:var(--mut)">'+esc(e.notes)+'</div>':'')+'</td><td class="n" style="font-weight:800;white-space:nowrap">'+dn(toJOD(e))+'</td><td class="hm"><span class="tag">'+esc(e.category||'—')+'</span></td><td style="color:var(--mut);font-size:13px">'+arDate(e.due||e.date)+'</td><td>'+(e.planned?'<span class="tag rd">لسا ما انْدفع</span>':'<span class="row" style="gap:6px;flex-wrap:nowrap">'+pav(e.paid_by)+'<b style="font-size:13.5px">'+NAME[e.paid_by]+'</b></span>')+'</td><td><button class="btn sm gh" data-ee="'+e.id+'">تعديل</button></td></tr>'}).join('')||'<tr><td colspan="6" class="empty">ما في بنود</td></tr>')+
    '</table></div></div>'+
