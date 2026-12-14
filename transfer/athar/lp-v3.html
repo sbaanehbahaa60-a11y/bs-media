@@ -621,9 +621,6 @@ html,body{overflow-x:hidden!important}
 #athar-lp[data-lang="en"]{direction:ltr;text-align:left;--ar:'Manrope','Tajawal',system-ui,sans-serif}
 #athar-lp[data-lang="en"] h1,#athar-lp[data-lang="en"] h2,#athar-lp[data-lang="en"] h3{letter-spacing:-.01em}
 #athar-lp .top-r{display:flex;align-items:center;gap:8px}
-#athar-lp .lang{appearance:none;cursor:pointer;height:36px;min-width:44px;padding:0 12px;border-radius:999px;background:transparent;border:1px solid #3A3F3B;color:var(--ivory);font:800 13px var(--en);letter-spacing:.06em;transition:border-color .2s,background .2s}
-#athar-lp .lang .le{font:800 15px var(--ar,'Tajawal');letter-spacing:0}
-#athar-lp .lang:hover{border-color:var(--orange);background:rgba(214,106,58,.08)}
 /* proof strip */
 #athar-lp .proof{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:18px 0 4px}
 #athar-lp .proof div{background:linear-gradient(180deg,#1E211F,#181A19);border:1px solid #2E332F;border-radius:14px;padding:12px 6px 10px;text-align:center}
@@ -684,6 +681,16 @@ html,body{overflow-x:hidden!important}
 #athar-lp[data-lang="en"] .ticker em{direction:ltr;unicode-bidi:isolate}
 #athar-lp[data-lang="en"] .fhead,#athar-lp[data-lang="en"] .fhead *,#athar-lp[data-lang="en"] .field label,#athar-lp[data-lang="en"] .err,#athar-lp[data-lang="en"] .consent,#athar-lp[data-lang="en"] .get,#athar-lp[data-lang="en"] .sh,#athar-lp[data-lang="en"] .sh *{text-align:left}
 #athar-lp[data-lang="en"] .phone{direction:ltr}
+#athar-lp .lang{appearance:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 5px 0 11px;border-radius:999px;background:rgba(244,240,231,.04);border:1px solid #3A3F3B;color:var(--ivory);transition:border-color .2s,background .2s}
+#athar-lp .lang:hover{border-color:var(--orange)}
+#athar-lp .lang .gl{opacity:.75;flex:none}
+#athar-lp .lang .sg{display:inline-flex;background:rgba(0,0,0,.35);border-radius:999px;padding:3px;gap:2px;direction:ltr}
+#athar-lp .lang .sg span{display:inline-flex;align-items:center;justify-content:center;height:26px;min-width:38px;padding:0 9px;border-radius:999px;color:#9b968c;transition:background .25s,color .25s}
+#athar-lp .lang .s-ar{font:700 13px var(--ar,'Tajawal');order:2}
+#athar-lp .lang .s-en{font:800 12px var(--en);letter-spacing:.06em;order:1}
+#athar-lp:not([data-lang="en"]) .lang .s-ar,#athar-lp[data-lang="en"] .lang .s-en{background:var(--orange);color:#151716}
+#athar-lp[data-lang="en"] .lang{padding:0 11px 0 5px}
+@media (max-width:480px){#athar-lp .top .wm{display:none}#athar-lp .lang .gl{display:none}#athar-lp .lang,#athar-lp[data-lang="en"] .lang{padding:0 4px}#athar-lp .hcta{white-space:nowrap}#athar-lp .lang .sg span{min-width:34px;padding:0 7px}}
 
 </style>
 <div id="athar-lp" dir="rtl" lang="ar" data-lang="ar"><div class="ticker" aria-hidden="true"><span class="tk-live"><i></i>LIVE</span><div class="tk-vp"><div class="tk-track"><span><em><span class="la">بث مباشر مجاني</span><span class="le">Free live session</span></em><em><span class="la">الجمعة 15 يناير · 8:00 مساءً بتوقيت الأردن</span><span class="le">Fri 15 Jan · 8:00 PM Amman time</span></em><em><span class="la">فريد حسان × بهاء السباعنة</span><span class="le">Fareed Hassan × Bahaa Sbaaneh</span></em><em><span class="la">أكثر من مليار مشاهدة</span><span class="le">1B+ views</span></em><em><span class="la">8 أسرار بتنكشف مباشر</span><span class="le">8 secrets, revealed live</span></em><em><span class="la">الرابط للمسجلين فقط</span><span class="le">Link for registrants only</span></em><em><span class="la">بث مباشر مجاني</span><span class="le">Free live session</span></em><em><span class="la">الجمعة 15 يناير · 8:00 مساءً بتوقيت الأردن</span><span class="le">Fri 15 Jan · 8:00 PM Amman time</span></em><em><span class="la">فريد حسان × بهاء السباعنة</span><span class="le">Fareed Hassan × Bahaa Sbaaneh</span></em><em><span class="la">أكثر من مليار مشاهدة</span><span class="le">1B+ views</span></em><em><span class="la">8 أسرار بتنكشف مباشر</span><span class="le">8 secrets, revealed live</span></em><em><span class="la">الرابط للمسجلين فقط</span><span class="le">Link for registrants only</span></em></span><span><em><span class="la">بث مباشر مجاني</span><span class="le">Free live session</span></em><em><span class="la">الجمعة 15 يناير · 8:00 مساءً بتوقيت الأردن</span><span class="le">Fri 15 Jan · 8:00 PM Amman time</span></em><em><span class="la">فريد حسان × بهاء السباعنة</span><span class="le">Fareed Hassan × Bahaa Sbaaneh</span></em><em><span class="la">أكثر من مليار مشاهدة</span><span class="le">1B+ views</span></em><em><span class="la">8 أسرار بتنكشف مباشر</span><span class="le">8 secrets, revealed live</span></em><em><span class="la">الرابط للمسجلين فقط</span><span class="le">Link for registrants only</span></em><em><span class="la">بث مباشر مجاني</span><span class="le">Free live session</span></em><em><span class="la">الجمعة 15 يناير · 8:00 مساءً بتوقيت الأردن</span><span class="le">Fri 15 Jan · 8:00 PM Amman time</span></em><em><span class="la">فريد حسان × بهاء السباعنة</span><span class="le">Fareed Hassan × Bahaa Sbaaneh</span></em><em><span class="la">أكثر من مليار مشاهدة</span><span class="le">1B+ views</span></em><em><span class="la">8 أسرار بتنكشف مباشر</span><span class="le">8 secrets, revealed live</span></em><em><span class="la">الرابط للمسجلين فقط</span><span class="le">Link for registrants only</span></em></span></div></div></div>
@@ -691,7 +698,7 @@ html,body{overflow-x:hidden!important}
   <header class="top">
     <div class="brand"><span class="logo" role="img" aria-label="أثر"></span><span class="wm">ATHAR</span></div>
     <div class="top-r">
-      <button class="lang" type="button" id="langBtn" aria-label="Language"><span class="la en">EN</span><span class="le">ع</span></button>
+      <button class="lang" type="button" id="langBtn" aria-label="Language / اللغة"><svg class="gl" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span class="sg"><span class="s-ar">عربي</span><span class="s-en">EN</span></span></button>
       <a class="hcta" href="#register"><i></i><span class="la">احجز مجاناً</span><span class="le">Join free</span></a>
     </div>
   </header>
